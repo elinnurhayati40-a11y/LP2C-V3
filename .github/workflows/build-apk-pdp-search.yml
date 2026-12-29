@@ -15,7 +15,7 @@ jobs:
       - name: Extract Project
         run: |
           mkdir -p project
-          unzip -o LP2C_Proyek_Hemat_Kuota.zip -d project
+          unzip -o LP2C_Proyek_Hemat_7_Hari.zip -d project
       - name: Verify offline photo logic and layout
         run: |
           cd project
