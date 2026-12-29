@@ -15,7 +15,7 @@ jobs:
       - name: Extract Project
         run: |
           mkdir -p project
-          unzip -o LP2C_Proyek_Pencarian_PDP.zip -d project
+          unzip -o LP2C_Proyek_Hemat_Kuota.zip -d project
       - name: Verify offline photo logic and layout
         run: |
           cd project
@@ -24,6 +24,7 @@ jobs:
           node tests/offline_pdp_history_mock.js
           node tests/pdp_search_mock.js
           node tests/bridge_mock.js
+          node tests/preview_hemat_mock.js
           node tests/mock.js
       - name: Build APK
         run: |
