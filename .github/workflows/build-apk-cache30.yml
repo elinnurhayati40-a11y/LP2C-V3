@@ -1,4 +1,4 @@
-name: Build APK LP2C Fix Header Kelompok
+name: Build APK LP2C Fix Foto Desktop
 on:
   workflow_dispatch:
 permissions:
@@ -15,7 +15,7 @@ jobs:
       - name: Extract Project
         run: |
           mkdir -p project
-          unzip -o LP2C_Proyek_Fix_Header_Kelompok.zip -d project
+          unzip -o LP2C_Proyek_Fix_Foto_Desktop.zip -d project
       - name: Verify offline photo logic and layout
         run: |
           cd project
