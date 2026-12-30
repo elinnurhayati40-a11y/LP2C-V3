@@ -1,21 +1,29 @@
+
 name: Build APK LP2C
+
 on:
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-24.04
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Extract Project
         run: |
           mkdir -p project
-          unzip -o LP2C_Proyek_Hemat_7_Hari.zip -d project
+          unzip -o LP2C_Proyek_PDP_400KB.zip -d project
+
       - name: Verify offline photo logic and layout
         run: |
           cd project
@@ -26,10 +34,13 @@ jobs:
           node tests/bridge_mock.js
           node tests/preview_hemat_mock.js
           node tests/mock.js
+          node tests/pdp_download_mock.js
+
       - name: Build APK
         run: |
           cd project
           bash build.sh
+
       - uses: actions/upload-artifact@v4
         with:
           name: LP2C_APK
