@@ -15,7 +15,7 @@ jobs:
       - name: Extract Project
         run: |
           mkdir -p project
-          unzip -o LP2C_Proyek_PDP_Nama_File.zip -d project
+          unzip -o LP2C_Proyek_PDP_Perbaikan_ZIP.zip -d project
       - name: Verify offline photo logic and layout
         run: |
           cd project
