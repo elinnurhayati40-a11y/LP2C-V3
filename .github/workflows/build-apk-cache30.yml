@@ -1,4 +1,4 @@
-name: Build APK LP2C Fix Foto Desktop
+name: Build APK LP2C Nominal Bank
 on:
   workflow_dispatch:
 permissions:
@@ -15,7 +15,7 @@ jobs:
       - name: Extract Project
         run: |
           mkdir -p project
-          unzip -o LP2C_Proyek_Fix_Foto_Desktop.zip -d project
+          unzip -o LP2C_Proyek_Nominal_Bank.zip -d project
       - name: Verify offline photo logic and layout
         run: |
           cd project
@@ -28,6 +28,7 @@ jobs:
           node tests/mock.js
           node tests/pdp_group_mock.js
           node tests/pdp_download_mock.js
+          node tests/nominal_one_mock.js
       - name: Build APK
         run: |
           cd project
