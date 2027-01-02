@@ -1,4 +1,4 @@
-name: Build APK LP2C Notifikasi Status
+name: Build APK LP2C Antrean Per KPM
 on:
   workflow_dispatch:
 permissions:
@@ -15,7 +15,7 @@ jobs:
       - name: Extract Project
         run: |
           mkdir -p project
-          unzip -o LP2C_Proyek_Notifikasi_Status.zip -d project
+          unzip -o LP2C_Proyek_Antrean_Per_KPM.zip -d project
       - name: Verify offline photo logic and layout
         run: |
           cd project
@@ -33,6 +33,8 @@ jobs:
           node tests/browser_dialog_mock.js
           node tests/queue_fast_mock.js
           node tests/photo_notice_mock.js
+          node tests/queue_progress_mock.js
+          node tests/queue_owner_mock.js
       - name: Build APK
         run: |
           cd project
