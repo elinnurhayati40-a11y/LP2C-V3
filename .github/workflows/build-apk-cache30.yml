@@ -1,4 +1,4 @@
-name: Build APK LP2C Browser Dialog
+name: Build APK LP2C Antrean Cepat
 on:
   workflow_dispatch:
 permissions:
@@ -15,7 +15,7 @@ jobs:
       - name: Extract Project
         run: |
           mkdir -p project
-          unzip -o LP2C_Proyek_Browser_Dialog.zip -d project
+          unzip -o LP2C_Proyek_Antrean_Cepat.zip -d project
       - name: Verify offline photo logic and layout
         run: |
           cd project
@@ -31,6 +31,7 @@ jobs:
           node tests/nominal_one_mock.js
           node tests/pdp_admin_settings_mock.js
           node tests/browser_dialog_mock.js
+          node tests/queue_fast_mock.js
       - name: Build APK
         run: |
           cd project
